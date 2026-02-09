@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chocolate Day! 🍫</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Pages Container */
+        .pages-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Individual Pages */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Page 1: Welcome */
+        #page1 {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            text-align: center;
+        }
+
+        .date-time {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 500;
+            position: absolute;
+            top: 40px;
+            right: 40px;
+        }
+
+        .title {
+    font-size: 3.5rem; /* Slightly smaller */
+    color: #e91e63;
+    margin-bottom: 20px; /* Reduced margin */
+    font-weight: 800;
+    animation: fadeInDown 1s ease;
+    position: relative;
+    z-index: 10; /* Bring to front */
+}
+/* Ensure page content is above any floating elements */
+.page > * {
+    position: relative;
+    z-index: 10;
+}
+
+        .chocolate-day {
+            font-size: 3.5rem;
+            color: #d2691e;
+            margin: 30px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chocolate-day::before,
+        .chocolate-day::after {
+            content: '🍫';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .chocolate-day::before {
+            left: -60px;
+        }
+
+        .chocolate-day::after {
+            right: -60px;
+            animation-delay: 0.5s;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f8bbd9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #e91e63;
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, #e91e63 0%, #d81b60 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-open:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(233, 30, 99, 0.4);
+        }
+
+        .signature {
+            margin-top: 40px;
+            color: #e91e63;
+            font-style: italic;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Page 2: Single Chocolate - MODIFIED: shifted down */
+        #page2 {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            text-align: center;
+        }
+
+        .page-header {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            color: #d2691e;
+            font-weight: 700;
+        }
+
+        .chocolate-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 80px; /* MODIFIED: Increased from 60px to 80px to shift down */
+        }
+
+        .chocolate-label {
+            font-size: 2.5rem;
+            color: #8b4513;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ff9800, #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chocolate-grid {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #3e2723 0%, #5d4037 30%, #6d4c41 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 10px solid #8b4513;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 2px;
+            padding: 10px;
+        }
+
+        .chocolate-piece {
+            background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 2px solid #8b4513;
+        }
+
+        .chocolate-piece:hover {
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #8b4513 0%, #5d4037 100%);
+        }
+
+        .chocolate-piece.melted {
+            animation: meltPiece 1.5s ease forwards;
+        }
+
+        @keyframes meltPiece {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* REMOVED: The ::before pseudo-element that had the shine effect */
+        /* .chocolate-piece::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 235, 59, 0.1) 50%, transparent 60%);
+            border-radius: 10px;
+            animation: shine 3s infinite linear;
+        } */
+
+        .instructions {
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #d2691e;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .instructions p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions i {
+            color: #e91e63;
+            min-width: 20px;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .surprise-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+            animation: pulseGreen 2s infinite;
+        }
+
+        .surprise-btn.active:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .message-bubble {
+            position: fixed;
+            background: linear-gradient(135deg, #ff9800, #ffeb3b);
+            color: #5d4037;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 100;
+            animation: floatUp 3s ease forwards;
+        }
+
+        /* Page 3: Video Section */
+        #page3 {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .video-container h2 {
+            color: #1976d2;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        video {
+    width: 100%;
+    max-height: 450px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    border: 3px solid #1976d2;
+    background: #000;
+    object-fit: contain; /* Keeps video proportions */
+}
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .video-placeholder:hover {
+            transform: scale(1.02);
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #bbdefb;
+        }
+
+        .video-instructions {
+            margin-top: 25px;
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .navigation-buttons {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #1976d2;
+            color: white;
+            border-color: #1976d2;
+            transform: translateY(-3px);
+        }
+
+        /* Completion Message */
+        .completion-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .completion-message h2 {
+            color: #e91e63;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .completion-message p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .close-message {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-message:hover {
+            background: #d81b60;
+            transform: translateY(-3px);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+        }
+
+        /* REMOVED: Floating Elements CSS (chocolate emojis) */
+        /* .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+            font-size: 24px;
+        } */
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* REMOVED: shine animation */
+        /* @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        } */
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(0.8);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .chocolate-day {
+                font-size: 2.2rem;
+            }
+            
+            .chocolate-day::before,
+            .chocolate-day::after {
+                font-size: 1.8rem;
+            }
+            
+            .chocolate-day::before {
+                left: -40px;
+            }
+            
+            .chocolate-day::after {
+                right: -40px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .chocolate-grid {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .chocolate-label {
+                font-size: 2rem;
+            }
+            
+            .video-container {
+                padding: 20px;
+            }
+            
+            .video-placeholder {
+                height: 300px;
+            }
+            
+            .btn-open {
+                padding: 16px 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .message-box {
+                padding: 25px;
+            }
+            
+            .chocolate-grid {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .video-placeholder {
+                height: 250px;
+            }
+            
+            .date-time {
+                top: 20px;
+                right: 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pages-container">
+        <!-- Page 1: Welcome -->
+        <div class="page active" id="page1">
+            <div class="date-time">09/02/2026, 10:00 AM</div>
+            
+            <h1 class="title">Happy Chocolate Day!</h1>
+            
+            <div class="message-box">
+                <p>Just like chocolate melts in your mouth, my heart melts for you.</p>
+                <p>Today, on Chocolate Day, I want to give you something as sweet as you are.</p>
+                <p class="highlight">A virtual chocolate bar with sweet surprises in every piece!</p>
+            </div>
+            
+            <div class="chocolate-day">
+                Chocolate Day Special
+            </div>
+            
+            <button class="btn-open" onclick="openPage('page2')">
+                <i class="fas fa-gift"></i> Open Chocolate Box
+            </button>
+            
+            <div class="signature">
+                <i class="fas fa-heart"></i> Made with love and chocolate
+            </div>
+        </div>
+
+        <!-- Page 2: Single Chocolate -->
+        <div class="page" id="page2">
+            <div class="page-header">
+                <h2 class="page-title">Your Special Chocolate</h2>
+            </div>
+            
+            <div class="chocolate-container">
+                <div class="chocolate-label">DAIRY MILK</div>
+                
+                <div class="chocolate-grid" id="chocolateGrid">
+                    <!-- 8 chocolate pieces (2 columns x 4 rows) will be generated here -->
+                </div>
+                
+                <div class="instructions">
+                    <h3>How to Play:</h3>
+                    <p><i class="fas fa-mouse-pointer"></i> Click on each chocolate piece</p>
+                    <p><i class="fas fa-heart"></i> Watch it melt and reveal sweet messages</p>
+                    <p><i class="fas fa-star"></i> Melt all 8 pieces to unlock surprise</p>
+                </div>
+                
+                <button class="surprise-btn" id="surpriseBtn" onclick="openPage('page3')">
+                    <i class="fas fa-surprise"></i> Open Surprise
+                </button>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-btn" onclick="openPage('page1')">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Video Section -->
+        <div class="page" id="page3">
+            <div class="page-header">
+                <h2 class="page-title">Your Surprise! 🎉</h2>
+            </div>
+            
+            <div class="video-container">
+                <h2>A Special Message For You</h2>
+                
+                <!-- Your Special Video -->
+<video controls autoplay>
+   <source src="chocolate_video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<p class="video-note">A special message just for you ❤️</p>
+
+<style>
+    /* Add this to make video look better */
+    .video-note {
+        margin-top: 15px;
+        color: #666;
+        font-style: italic;
+        font-size: 1.1rem;
+    }
+</style>
+                
+                <div class="video-instructions" id="videoInstructions" style="display: none;">
+                    <p><strong>To add your video:</strong></p>
+                    <p>1. Replace the video-placeholder div with:</p>
+                    <p><code>&lt;video controls&gt;&lt;source src="your-video.mp4" type="video/mp4"&gt;&lt;/video&gt;</code></p>
+                    <p>2. Put your video file in the same folder as this HTML file</p>
+                    <p>3. Name it exactly as in the src attribute</p>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-btn" onclick="openPage('page2')">
+                        <i class="fas fa-arrow-left"></i> Back to Chocolate
+                    </button>
+                    <button class="nav-btn" onclick="openPage('page1')">
+                        <i class="fas fa-home"></i> Start Over
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Message Overlay -->
+    <div class="overlay" id="overlay"></div>
+    <div class="completion-message" id="completionMessage">
+        <h2>🎉 All Chocolate Pieces Melted! 🎉</h2>
+        <p>You've discovered all the sweet messages!</p>
+        <p>Now you can unlock the surprise!</p>
+        <p>Click the "Open Surprise" button below!</p>
+        <button class="close-message" onclick="closeCompletionMessage()">Got It!</button>
+    </div>
+
+    <script>
+        // Sweet messages for chocolate pieces
+        const sweetMessages = [
+            "You're sweeter than chocolate! 🍫",
+            "My heart melts for you! ❤️",
+            "Sweetest person I know! 🥰",
+            "You make life delicious! 😋",
+            "Chocolate level: You! 💖",
+            "Sweet memories with you! 🌟",
+            "You're my favorite treat! 🎁",
+            "So sweet, just like you! 🌈"
+        ];
+
+        let meltedPieces = 0;
+        const totalPieces = 8;
+        let isCompletionMessageShown = false;
+
+        // Initialize chocolate grid
+        function initializeChocolateGrid() {
+            const chocolateGrid = document.getElementById('chocolateGrid');
+            chocolateGrid.innerHTML = '';
+            
+            for (let i = 0; i < totalPieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'chocolate-piece';
+                piece.id = `piece-${i}`;
+                
+                piece.addEventListener('click', () => meltChocolatePiece(i, piece));
+                chocolateGrid.appendChild(piece);
+            }
+        }
+
+        // Melt chocolate piece and show message
+        function meltChocolatePiece(index, piece) {
+            if (piece.classList.contains('melted')) return;
+            
+            piece.classList.add('melted');
+            meltedPieces++;
+            
+            // Create and show message bubble
+            const rect = piece.getBoundingClientRect();
+            const message = document.createElement('div');
+            message.className = 'message-bubble';
+            message.textContent = sweetMessages[index];
+            message.style.left = `${rect.left + rect.width/2}px`;
+            message.style.top = `${rect.top}px`;
+            
+            document.body.appendChild(message);
+            
+            // Create melt sound effect
+            createMeltSound();
+            
+            // Create confetti effect
+            //createConfetti(rect.left + rect.width/2, rect.top);
+            
+            // Remove message bubble after animation
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+            
+            // Update surprise button
+            updateSurpriseButton();
+            
+            // Check if all pieces are melted
+            if (meltedPieces === totalPieces && !isCompletionMessageShown) {
+                setTimeout(() => {
+                    showCompletionMessage();
+                }, 1500);
+            }
+        }
+
+        // Update surprise button
+        function updateSurpriseButton() {
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            if (meltedPieces >= 4) { // Half of pieces melted
+                surpriseBtn.classList.add('active');
+                surpriseBtn.innerHTML = '<i class="fas fa-gift"></i> Open Surprise';
+            }
+            
+            if (meltedPieces === totalPieces) {
+                surpriseBtn.innerHTML = '<i class="fas fa-star"></i> Open Your Surprise!';
+            }
+        }
+
+        // Show completion message
+        function showCompletionMessage() {
+            isCompletionMessageShown = true;
+            const overlay = document.getElementById('overlay');
+            const completionMessage = document.getElementById('completionMessage');
+            
+            overlay.style.display = 'block';
+            completionMessage.style.display = 'block';
+            
+            // Create celebration confetti
+            //createCelebrationConfetti();
+        }
+
+        // Close completion message
+        function closeCompletionMessage() {
+            const overlay = document.getElementById('overlay');
+            const completionMessage = document.getElementById('completionMessage');
+            
+            overlay.style.display = 'none';
+            completionMessage.style.display = 'none';
+        }
+
+        // Page navigation
+        function openPage(pageId) {
+            // If trying to open page 3 but not all pieces melted
+            if (pageId === 'page3' && meltedPieces < totalPieces) {
+                alert('Please melt all chocolate pieces first to unlock the surprise!');
+                return;
+            }
+            
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show requested page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // Scroll to top of page
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Create melt sound effect
+        function createMeltSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(50, audioContext.currentTime + 0.5);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Audio context not supported - continue silently
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti(x, y) {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = `${x}px`;
+                    confetti.style.top = `${y}px`;
+                    confetti.textContent = '🎉';
+                    confetti.style.fontSize = `${20 + Math.random() * 20}px`;
+                    confetti.style.zIndex = '1000';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 2 + Math.random() * 3;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    
+                    let posX = x;
+                    let posY = y;
+                    let opacity = 1;
+                    
+                    function animate() {
+                        posX += vx;
+                        posY += vy;
+                        vy += 0.1; // gravity
+                        opacity -= 0.02;
+                        
+                        confetti.style.left = `${posX}px`;
+                        confetti.style.top = `${posY}px`;
+                        confetti.style.opacity = opacity;
+                        confetti.style.transform = `rotate(${posX + posY}deg)`;
+                        
+                        if (opacity > 0) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            confetti.remove();
+                        }
+                    }
+                    
+                    animate();
+                }, i * 50);
+            }
+        }
+
+        // Create celebration confetti
+        function createCelebrationConfetti() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    createConfetti(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 30);
+            }
+        }
+
+        // REMOVED: createFloatingChocolates function and all its calls
+
+        // Show video instructions
+        function showVideoInstructions() {
+            const instructions = document.getElementById('videoInstructions');
+            instructions.style.display = 'block';
+            
+            // Hide after 10 seconds
+            setTimeout(() => {
+                instructions.style.display = 'none';
+            }, 10000);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            initializeChocolateGrid();
+           
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isCompletionMessageShown) {
+                closeCompletionMessage();
+            }
+            if (e.key === '1') openPage('page1');
+            if (e.key === '2') openPage('page2');
+            if (e.key === '3') openPage('page3');
+        });
+    </script>
+</body>
+</html>
